@@ -1,0 +1,499 @@
+/* --- VARIABLES & BASE --- */
+:root {
+    --accent: #ff5e14;
+    --accent-hover: #e55412;
+    --bg-dark: #0a0a0a;
+    --card-bg: #111;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-color: #222;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-dark); font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main); overflow-x: hidden; }
+
+/* --- LAYOUT --- */
+.login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+.login-box {
+    max-width: 1150px; width: 100%; display: flex; flex-direction: row; 
+    background: var(--card-bg); border-radius: 30px; overflow: hidden;
+    border: 1px solid var(--border-color); box-shadow: 0 40px 100px rgba(0,0,0,0.8); min-height: 700px;
+}
+
+.side-info {
+    width: 380px; background: linear-gradient(180deg, #161616 0%, #000 100%);
+    padding: 60px 45px; border-right: 1px solid var(--border-color); display: flex; flex-direction: column;
+}
+.login-logo { width: 130px; margin-bottom: 50px; }
+.side-info h2 { font-size: 2.3rem; font-weight: 800; line-height: 1.1; margin-bottom: 60px; }
+
+.form-content { flex: 1; padding: 60px 80px; display: flex; flex-direction: column; justify-content: center; }
+
+/* --- NAVIGATION STEPPER --- */
+.v-stepper { display: flex; flex-direction: column; gap: 35px; }
+.v-step { display: flex; align-items: center; gap: 20px; color: var(--text-muted); transition: 0.4s; font-weight: 600; }
+.v-step.active { color: white; transform: translateX(12px); }
+.v-step .num {
+    width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 800;
+}
+.v-step.active .num { border-color: var(--accent); background: var(--accent); color: white; box-shadow: 0 0 20px rgba(255, 94, 20, 0.4); }
+
+/* --- FORMULAIRE & ESPACEMENT --- */
+.step { display: none; animation: fadeInSlide 0.5s ease forwards; }
+.step.active { display: block; }
+.step-title { font-size: 2rem; font-weight: 800; margin-bottom: 40px; }
+.grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } /* Gap augmenté */
+.full-col { grid-column: span 2; }
+
+.input-group label { display: block; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.field { background: var(--glass); border: 1px solid var(--border-color); border-radius: 14px; padding: 15px 20px; display: flex; align-items: center; gap: 15px; transition: 0.3s; }
+.field:focus-within { border-color: var(--accent); background: rgba(255, 94, 20, 0.05); }
+.field i { color: var(--accent); font-size: 1.2rem; }
+.field input, .field select, .field textarea { background: transparent; border: none; color: white; width: 100%; outline: none; font-size: 1.05rem; }
+
+/* --- BOUTONS (RESPIRATION) --- */
+.actions { margin-top: 50px; } /* Plus d'espace avant les boutons */
+.btn-group { display: flex; gap: 25px; } /* Plus d'espace entre les boutons */
+.btn-primary, .btn-secondary { padding: 18px 40px; border-radius: 15px; font-weight: 800; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+.btn-primary { background: var(--accent); color: white; border: none; display: flex; align-items: center; gap: 10px; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 94, 20, 0.3); }
+.btn-secondary { background: transparent; color: white; border: 1px solid var(--border-color); }
+.btn-secondary:hover { background: var(--glass); border-color: #444; }
+
+/* --- ANNONCE CALENDRIER --- */
+.calendar-alert {
+    background: rgba(255, 94, 20, 0.1);
+    border: 1px solid rgba(255, 94, 20, 0.2);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: #ffd8c7;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+.calendar-alert i { color: var(--accent); font-size: 1.3rem; }
+
+/* --- AGENDA --- */
+.agenda-layout { display: flex; gap: 40px; margin-top: 10px; }
+.calendar-side { flex: 1.5; }
+#calendar-container { background: #0f0f0f; border: 1px solid #222; border-radius: 20px; padding: 15px; }
+
+.fc-daygrid-day.day-occupied.fc-daygrid-day-bg { 
+    background: #2a0a0a !important; 
+    border: 1px solid #631414 !important;
+    opacity: 0.7; 
+}
+
+.fc-daygrid-day.day-occupied{
+    pointer-events: none;
+    position: relative;
+}
+
+.day-occupied::after {
+    content: ""; position: absolute; bottom: 5px; left: 0; right: 0;
+    text-align: center; font-size: 8px; color: #ff4444; font-weight: 900; letter-spacing: 0.5px;
+}
+/*.selected-day { background: var(--accent) !important; color: white !important; border-radius: 12px !important; box-shadow: 0 0 25px rgba(255, 94, 20, 0.5); }*/
+.fc-daygrid-day.selected-day.fc-daygrid-day-bg {
+    background: var(--accent) !important;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 94, 20, 0.5);
+}
+
+.time-side { flex: 1; background: rgba(255,255,255,0.01); padding: 25px; border-radius: 20px; border: 1px solid var(--border-color); }
+.time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.time-btn { padding: 15px; border: 1px solid #333; text-align: center; border-radius: 12px; cursor: pointer; color: var(--text-muted); font-weight: 700; transition: 0.3s; }
+.time-btn:hover { border-color: var(--accent); color: white; background: rgba(255, 94, 20, 0.05); }
+.time-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 10px 20px rgba(255, 94, 20, 0.2); }
+
+/* --- TÉLÉPHONE (INTL) --- */
+.phone-field { padding: 0 !important; border-radius: 14px; }
+.iti input { height: 58px !important; padding-left: 105px !important; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInSlide { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* --- LOADER --- */
+#global-loader { position: fixed; inset: 0; background: var(--bg-dark); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:10000; }
+.spinner { width: 60px; height: 60px; border: 6px solid #222; border-top: 6px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+
+
+/* --- TYPE SELECTOR (PRO/PERSO) --- */
+.type-selector { 
+    display: flex; gap: 20px; margin-bottom: 40px; padding: 10px;
+    background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px solid var(--border-color);
+}
+.type-option {
+    flex: 1; padding: 20px; text-align: center; border-radius: 15px;
+    cursor: pointer; border: 1px solid transparent; transition: 0.4s;
+    font-weight: 700; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.type-option:hover { background: rgba(255,255,255,0.03); color: white; }
+.type-option.selected { 
+    background: var(--accent); color: white; 
+    box-shadow: 0 10px 25px rgba(255, 94, 20, 0.2);
+}
+.type-option input { display: none; }
+
+/* --- SERVICES GRID (CHECKBOXES) --- */
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+.service-card {
+    cursor: pointer; position: relative;
+}
+.service-card input { display: none; }
+.check-content {
+    background: var(--glass); border: 1px solid var(--border-color);
+    padding: 15px 20px; border-radius: 14px; display: flex; align-items: center; gap: 15px;
+    transition: 0.3s; height: 100%;
+}
+.check-box {
+    width: 22px; height: 22px; border: 2px solid var(--border-color);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: transparent; transition: 0.3s; flex-shrink: 0;
+}
+.service-name { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+
+/* Etat coché */
+.service-card input:checked + .check-content {
+    border-color: var(--accent); background: rgba(255, 94, 20, 0.08);
+}
+.service-card input:checked + .check-content .check-box {
+    background: var(--accent); border-color: var(--accent); color: white;
+}
+.service-card input:checked + .check-content .service-name { color: white; }
+
+@media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } }
+
+
+/* Journées complètement occupées */
+.day-occupied { 
+    background: #1a0505 !important; /* Rouge très sombre presque noir */
+    border: 1px solid #4a0000 !important;
+    color: #444 !important; /* Texte grisé */
+    cursor: not-allowed !important;
+    position: relative;
+    opacity: 0.8;
+}
+
+/* Effet de hachure pour montrer l'indisponibilité */
+.day-occupied::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 0, 0, 0.05) 10px,
+        rgba(255, 0, 0, 0.05) 20px
+    ); */
+}
+
+.day-occupied .fc-daygrid-day-number {
+    color: #552222 !important;
+    text-decoration: none;
+}
+
+.day-occupied::after {
+    content: "INDISPONIBLE";
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 7px;
+    color: #880000;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* On retire l'effet au survol pour les jours occupés */
+.day-occupied:hover {
+    background: #1a0505 !important;
+}
+
+/* État grisé et bloqué pour les jours complets */
+.day-occupied { 
+    background: #121212 !important; /* Gris très sombre */
+    color: #333 !important; /* Texte presque invisible */
+    cursor: not-allowed !important;
+    pointer-events: none !important; /* REND LE CLIC IMPOSSIBLE */
+    position: relative;
+    border: 1px solid #1a1a1a !important;
+}
+
+/* On barre le numéro du jour */
+.day-occupied .fc-daygrid-day-number {
+    text-decoration: none;
+    opacity: 0.3;
+}
+
+/* Texte "Complet" discret */
+.day-occupied::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+/* Optionnel : Une légère hachure pour le côté "verrouillé" 
+.day-occupied::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 5px,
+        rgba(0, 0, 0, 0.2) 5px,
+        rgba(0, 0, 0, 0.2) 10px
+    );
+}*/
+
+/* L'email prend toute la largeur */
+.grid-inputs .input-group:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Grille 2 colonnes — mode pro */
+#group-pro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Les deux input-group ont la même hauteur */
+#group-pro .input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Le .field prend toute la hauteur disponible */
+#group-pro .input-group .field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 52px; /* hauteur fixe identique pour les deux */
+    box-sizing: border-box;
+}
+
+/* Les inputs remplissent bien leur field */
+#group-pro .input-group .field input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Le conteneur iti (téléphone) prend aussi toute la largeur */
+#group-pro .input-group .field .iti {
+    width: 100%;
+    height: 100%;
+}
+
+#group-pro .input-group .field .iti input {
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Grille 1 colonne — mode perso */
+#group-perso {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+#group-perso .input-group {
+    max-width: 100%;
+}
+
+/* Champ téléphone intl large */
+.phone-field .iti {
+    width: 100%;
+}
+
+.phone-field input[type="tel"] {
+    width: 100%;
+}
+
+/* Grille 2 colonnes — mode pro */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Pleine largeur — mode perso */
+.contact-grid-single {
+    grid-template-columns: 1fr;
+}
+
+
+/* Icône sens interdit sur les jours complets */
+.day-full-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.4rem;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.85;
+}
+
+/* Jours occupés / trop tôt / passés 
+.day-occupied {
+    background: rgba(255, 60, 60, 0.08) !important;
+    cursor: not-allowed !important;
+    pointer-events: all !important;
+}*/
+
+.day-occupied .fc-daygrid-day-number {
+    color: #555 !important;
+    text-decoration: none;
+}
+
+/* Jours complets — fond légèrement différent */
+.fc-daygrid-day:has(.day-full-icon) {
+    background: rgba(255, 30, 30, 0.12) !important;
+}
+
+/* ===== CALENDRIER GRAND FORMAT ===== */
+#calendar-container {
+    width: 100%;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Cellules du calendrier plus hautes */
+.fc .fc-daygrid-day {
+    min-height: 80px;
+}
+
+/* Icône sens interdit centrée */
+.day-full-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    font-size: 1.6rem;
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+}
+
+/* Jours bloqués 
+.day-occupied {
+    background: rgba(255, 60, 60, 0.06) !important;
+    cursor: not-allowed !important;
+    pointer-events: all !important;
+    position: relative;
+}
+.day-occupied {
+    background : rgba(255, 80, 80, 0.08) !important;
+    border: 1px solid rgba(255, 80, 80, 0.02) !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    position: relative;
+}*/
+/* Masque le numéro du jour bloqué */
+.day-occupied .fc-daygrid-day-number {
+    opacity: 0.3;      
+    text-decoration: none;
+}
+
+/* Jour sélectionné */
+.fc-daygrid-day.selected-day {
+    background: rgba(255, 94, 20, 0.15) !important;
+    border: 2px solid #ff5e14 !important;
+}
+
+/* ===== CRÉNEAUX HORAIRES ===== */
+#time-slots-wrapper {
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.slots-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slots-title i { color: #ff5e14; }
+
+#time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.time-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.time-btn:hover {
+    background: rgba(255, 94, 20, 0.1);
+    border-color: #ff5e14;
+    color: #fff;
+}
+
+.time-btn.active {
+    background: #ff5e14;
+    border-color: #ff5e14;
+    color: #fff;
+    font-weight: 700;
+}
+
+.empty-msg {
+    color: #666;
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+/* ===== HINT D'INFO ===== */
+.step-hint {
+    background: rgba(255, 94, 20, 0.07);
+    border: 1px solid rgba(255, 94, 20, 0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: #bbb;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.step-hint strong { color: #ff5e14; }

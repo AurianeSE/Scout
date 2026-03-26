@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NS GROUP - Connexion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style-login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="brand-section">
+                <img src="assets/img/logo_nsgroup.png" alt="NS GROUP" class="login-logo">
+                <p>L'excellence stratégique au service de l'Afrique</p>
+            </div>
+
+            <form id="loginForm" action="backup/auth.php" method="POST">
+                <div class="input-group">
+                    <label for="email">Email Professionnel</label>
+                    <div class="field">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" name="email" id="email" placeholder="nom@nsgroup.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="field">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" name="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/auth-handler.js"></script>
+</body>
+</html>
